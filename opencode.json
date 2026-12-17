@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "share": "disabled",
+  "command": {
+    "kedr-check": {
+      "description": "Сборка Кедра и локальные тесты без EICAR",
+      "template": "Проверь сборку из корня проекта по AGENTS.md. Выполни dotnet build Kedr.sln -c Release, dotnet run --project tests/Kedr.Tests -c Release --no-build и node tests/browser.test.mjs. Сообщи результат каждой команды и объясни ошибки. Не меняй файлы, не запускай установщик и не публикуй релиз."
+    },
+    "kedr-review": {
+      "description": "Проверить изменения правил сканирования и карантина",
+      "template": "Изучи текущий git diff. Проверь сохранность файлов, обработку ошибок AMSI, ограничения ZIP, отмену сканирования, защиту приватности. Сошлись на конкретные файлы и предложи тесты на безопасных данных."
+    }
+  }
+}
