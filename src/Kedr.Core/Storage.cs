@@ -9,6 +9,7 @@ public sealed class Settings
     public bool Apps { get; set; } = true;
     public string? Folder { get; set; }
     public bool Tray { get; set; } = true;
+    [System.Text.Json.Serialization.JsonIgnore]
     public string DownloadPath => Folder ?? Files.Downloads;
 }
 
