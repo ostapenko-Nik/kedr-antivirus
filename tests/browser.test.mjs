@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { domainsFrom, replacement } from "../browser/domains.mjs";
+const [block] = JSON.parse(readFileSync(new URL("../browser/rules.json", import.meta.url)));
+const re = new RegExp(block.condition.regexFilter, "i");
+assert.equal(block.action.type, "block");
+assert.ok(re.test("http://example.org/tools/app.MSI?x=1"));
+assert.ok(re.test("http://example.org/a.exe"));
+assert.ok(!re.test("https://example.org/a.exe"));
+assert.ok(!re.test("http://example.org/view?item=app.exe"));
+assert.ok(!re.test("http://example.org/a.exe.txt"));
+assert.deepEqual(domainsFrom("EXAMPLE.org\nexample.org\n"), ["example.org"]);
+assert.throws(() => domainsFrom("example.org/sub"));
+assert.throws(() => domainsFrom("com"));
+assert.throws(() => domainsFrom("*.example.org"));
+assert.deepEqual(replacement([]).addRules, []);
+assert.deepEqual(replacement(["example.org"]).addRules[0].condition.requestDomains, ["example.org"]);
+console.log("12 browser rule checks passed");

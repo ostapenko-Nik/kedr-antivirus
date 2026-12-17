@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кедр • Защита загрузок</title>
+<style>
+  :root { color-scheme:light dark; font:14px/1.45 "Segoe UI",sans-serif }
+  body { box-sizing:border-box; margin:auto; width:370px; padding:24px }
+  h1 { font-size:22px; margin:0 0 14px }
+  p { margin:6px 0 16px; opacity:.8 }
+  textarea,button { box-sizing:border-box; width:100%; padding:10px 12px; border-radius:10px; font:inherit }
+  textarea { border:1px solid #8888; resize:vertical; margin:6px 0 }
+  button { border:none; color:white; background:#08795f; font-weight:600; cursor:pointer }
+  output { display:block; padding-top:8px; min-height:22px }
+</style>
+<h1>Кедр</h1>
+<strong>Фильтр загрузок по HTTP</strong>
+<p>Браузер блокирует прямые ссылки на программы и скрипты по незашифрованному HTTP. Фильтр учитывает расширение в пути, не проверяет содержимое и не охватывает HTTPS.</p>
+<label for="domains"><strong>Заблокированные сайты</strong></label>
+<p>Укажите по одному домену на строку, включая зону. Поддомены тоже будут закрыты, в том числе по HTTPS.</p>
+<textarea id="domains" rows="5" spellcheck="false" placeholder="example.org" disabled></textarea>
+<button id="save" disabled>Сохранить список</button>
+<output id="status" role="status"></output>
+<script type="module" src="options.js"></script>
+</html>

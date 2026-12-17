@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "regexFilter": "^http://[^/?#]+/[^?#]*\\.(exe|msi|msix|com|scr|ps1|vbs|cmd|bat|hta|lnk|reg|jar|dll)([?#]|$)",
+      "isUrlFilterCaseSensitive": false,
+      "resourceTypes": ["main_frame", "sub_frame", "other"]
+    }
+  }
+]
