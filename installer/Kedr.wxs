@@ -1,0 +1,36 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Kedr Antivirus" Manufacturer="Kedr contributors" Version="$(var.Version)"
+           UpgradeCode="47DB6484-B002-41C9-A151-D18D60B7858D" Scope="perUser" InstallerVersion="500">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Kedr Antivirus is already installed."/>
+    <MediaTemplate EmbedCab="yes" CompressionLevel="medium"/>
+    <Icon Id="AppIcon" SourceFile="src\Kedr\kedr.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="AppIcon"/>
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/ostapenko-Nik/kedr-antivirus"/>
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsDirectory" Name="Programs">
+        <Directory Id="INSTALLDIR" Name="Kedr Antivirus">
+          <Component Id="KedrApp" Guid="0467DC64-B14D-4DA4-89FD-5466F9B3EFED">
+            <File Id="KedrExe" Source="$(var.Source)\Kedr.exe" Checksum="yes"/>
+            <RegistryValue Root="HKCU" Key="Software\Kedr\Antivirus" Name="Version" Type="string"
+                           Value="[ProductVersion]" KeyPath="yes"/>
+            <RemoveFolder Id="RemoveAppFolder" On="uninstall"/>
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="KedrMenu" Name="Kedr Antivirus">
+        <Component Id="KedrShortcuts" Guid="B946C350-551A-450B-A691-2AD17E76C2FE">
+          <Shortcut Id="Open" Name="Kedr Antivirus" Target="[#KedrExe]" WorkingDirectory="INSTALLDIR" Icon="AppIcon"/>
+          <Shortcut Id="Uninstall" Name="Uninstall Kedr Antivirus" Target="[System64Folder]msiexec.exe" Arguments="/x [ProductCode]"/>
+          <RemoveFolder Id="RemoveMenu" On="uninstall"/>
+          <RegistryValue Root="HKCU" Key="Software\Kedr\Antivirus" Name="Menu" Type="integer" Value="1" KeyPath="yes"/>
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="Main" Title="Kedr Antivirus" Level="1">
+      <ComponentRef Id="KedrApp"/>
+      <ComponentRef Id="KedrShortcuts"/>
+    </Feature>
+  </Package>
+</Wix>
