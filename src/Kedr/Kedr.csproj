@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>kedr.ico</ApplicationIcon>
+    <AssemblyName>Kedr</AssemblyName>
+    <Product>Kedr Antivirus</Product>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Kedr.Core/Kedr.Core.csproj" />
+    <Resource Include="kedr.ico" />
+  </ItemGroup>
+</Project>

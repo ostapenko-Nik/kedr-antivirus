@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+.local/
+artifacts/
+.vs/
+.idea/
+*.user
+*.suo
+*.pfx
+.env
+*.log
+TestResults/
